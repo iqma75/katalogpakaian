@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cresssida - Katalog Pakaian</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            padding: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 2em;
+            font-weight: bold;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .logo span {
+            color: #e74c3c;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        .nav-menu a:hover {
+            background: rgba(255,255,255,0.1);
+            color: #e74c3c;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .cart-icon-nav {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5em;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .cart-icon-nav:hover {
+            color: #e74c3c;
+            transform: scale(1.1);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #e74c3c;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            opacity: 0.9;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .filter-title {
+            font-size: 1.3em;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 12px 30px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1em;
+            font-weight: 600;
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #764ba2;
+        }
+
+        /* Catalog Grid */
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #e74c3c;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.3em;
+            font-weight: bold;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-category {
+            color: #667eea;
+            font-size: 0.9em;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .product-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .product-description {
+            color: #7f8c8d;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .product-price {
+            font-size: 1.5em;
+            color: #e74c3c;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .btn-cart {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cart:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 50px 20px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            color: #e74c3c;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #bdc3c7;
+            text-decoration: none;
+            line-height: 2;
+            display: block;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #e74c3c;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: #e74c3c;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #bdc3c7;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2em;
+            }
+
+            .logo {
+                font-size: 1.5em;
+            }
+
+            .catalog-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                CRESS<span>SIDA</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#koleksi">Koleksi</a></li>
+                <li><a href="#tentang">Tentang</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="cart-icon-nav" onclick="showCart()">
+                    🛒
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>✨ Selamat Datang di Cresssida ✨</h1>
+        <p>Koleksi Pakaian Terbaru dan Terlengkap untuk Keluarga</p>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container" id="koleksi">
+        <div class="filter-section">
+            <h2 class="filter-title">Kategori Produk</h2>
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterProducts('all')">Semua Produk</button>
+                <button class="filter-btn" onclick="filterProducts('pria')">Pria</button>
+                <button class="filter-btn" onclick="filterProducts('wanita')">Wanita</button>
+                <button class="filter-btn" onclick="filterProducts('anak')">Anak-anak</button>
+            </div>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" id="kontak">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>CRESSSIDA</h3>
+                <p>Toko pakaian terpercaya dengan koleksi fashion terlengkap dan berkualitas untuk seluruh keluarga.</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">📘</a>
+                    <a href="#" class="social-icon">📷</a>
+                    <a href="#" class="social-icon">🐦</a>
+                    <a href="#" class="social-icon">💬</a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Navigasi</h3>
+                <a href="#home">Home</a>
+                <a href="#koleksi">Koleksi</a>
+                <a href="#tentang">Tentang Kami</a>
+                <a href="#kontak">Kontak</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Layanan</h3>
+                <a href="#">Cara Pemesanan</a>
+                <a href="#">Pembayaran</a>
+                <a href="#">Pengiriman</a>
+                <a href="#">Pengembalian</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Hubungi Kami</h3>
+                <p>📍 Jepara, Jawa Tengah, Indonesia</p>
+                <p>📞 +62 812-3456-7890</p>
+                <p>✉️ info@cresssida.com</p>
+                <p>⏰ Senin - Sabtu: 09.00 - 21.00 WIB</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 Cresssida. All Rights Reserved. | Dibuat dengan ❤️ di Jepara</p>
+        </div>
+    </footer>
+
+    <script>
+        const products = [
+            {
+                id: 1,
+                name: 'Kemeja Formal Executive',
+                category: 'pria',
+                price: 299000,
+                description: 'Kemeja formal premium dengan bahan cotton berkualitas tinggi',
+                icon: '👔',
+                badge: 'NEW'
+            },
+            {
+                id: 2,
+                name: 'Dress Elegan Malam',
+                category: 'wanita',
+                price: 450000,
+                description: 'Dress elegan untuk acara formal dan pesta malam',
+                icon: '👗',
+                badge: 'BEST'
+            },
+            {
+                id: 3,
+                name: 'Jaket Denim Premium',
+                category: 'pria',
+                price: 550000,
+                description: 'Jaket denim dengan desain modern dan kualitas terbaik',
+                icon: '🧥',
+                badge: ''
+            },
+            {
+                id: 4,
+                name: 'Blouse Floral Cantik',
+                category: 'wanita',
+                price: 275000,
+                description: 'Blouse dengan motif floral yang fresh dan feminine',
+                icon: '👚',
+                badge: 'NEW'
+            },
+            {
+                id: 5,
+                name: 'Kaos Anak Karakter',
+                category: 'anak',
+                price: 125000,
+                description: 'Kaos anak dengan karakter lucu dan bahan yang lembut',
+                icon: '👕',
+                badge: 'SALE'
+            },
+            {
+                id: 6,
+                name: 'Celana Jeans Slim Fit',
+                category: 'pria',
+                price: 350000,
+                description: 'Celana jeans slim fit dengan kualitas premium',
+                icon: '👖',
+                badge: ''
+            },
+            {
+                id: 7,
+                name: 'Rok Plisket Modern',
+                category: 'wanita',
+                price: 225000,
+                description: 'Rok plisket dengan bahan adem dan nyaman dipakai',
+                icon: '👗',
+                badge: ''
+            },
+            {
+                id: 8,
+                name: 'Set Pakaian Anak Lengkap',
+                category: 'anak',
+                price: 175000,
+                description: 'Set lengkap pakaian anak untuk berbagai aktivitas',
+                icon: '🎽',
+                badge: 'NEW'
+            },
+            {
+                id: 9,
+                name: 'Sweater Rajut Hangat',
+                category: 'wanita',
+                price: 320000,
+                description: 'Sweater rajut dengan desain trendy dan hangat',
+                icon: '🧶',
+                badge: 'BEST'
+            },
+            {
+                id: 10,
+                name: 'Polo Shirt Casual',
+                category: 'pria',
+                price: 185000,
+                description: 'Polo shirt casual untuk kegiatan sehari-hari',
+                icon: '👕',
+                badge: ''
+            },
+            {
+                id: 11,
+                name: 'Tunik Modern',
+                category: 'wanita',
+                price: 265000,
+                description: 'Tunik dengan desain modern dan nyaman',
+                icon: '👘',
+                badge: 'NEW'
+            },
+            {
+                id: 12,
+                name: 'Jaket Anak Sporty',
+                category: 'anak',
+                price: 195000,
+                description: 'Jaket anak dengan desain sporty dan trendy',
+                icon: '🧥',
+                badge: ''
+            }
+        ];
+
+        let cart = [];
+
+        function formatPrice(price) {
+            return 'Rp ' + price.toLocaleString('id-ID');
+        }
+
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('catalogGrid');
+            const filteredProducts = filter === 'all' 
+                ? products 
+                : products.filter(p => p.category === filter);
+
+            grid.innerHTML = filteredProducts.map(product => `
+                <div class="product-card">
+                    <div class="product-image">
+                        ${product.badge ? `<div class="product-badge">${product.badge}</div>` : ''}
+                        ${product.icon}
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${product.category}</div>
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-description">${product.description}</div>
+                        <div class="product-price">${formatPrice(product.price)}</div>
+                        <button class="btn-cart" onclick="addToCart(${product.id})">
+                            🛒 Tambah ke Keranjang
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterProducts(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            renderProducts(category);
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            cart.push(product);
+            updateCartCount();
+            
+            alert(`✅ ${product.name} berhasil ditambahkan ke keranjang!`);
+        }
+
+        function updateCartCount() {
+            document.getElementById('cartBadge').textContent = cart.length;
+        }
+
+        function showCart() {
+            if (cart.length === 0) {
+                alert('🛒 Keranjang belanja Anda masih kosong!\n\nSilakan pilih produk terlebih dahulu.');
+                return;
+            }
+
+            const cartItems = cart.map((item, index) => `${index + 1}. ${item.name} - ${formatPrice(item.price)}`).join('\n');
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            
+            alert(`🛒 Keranjang Belanja Cresssida\n\n${cartItems}\n\n━━━━━━━━━━━━━━━━━━\nTotal: ${formatPrice(total)}\n\nTerima kasih telah berbelanja di Cresssida! 🎉`);
+        }
+
+        renderProducts();
+    </script>
+</body>
+</html>
